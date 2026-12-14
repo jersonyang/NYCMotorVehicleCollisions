@@ -103,7 +103,7 @@ BOROUGH_FILES = {
         "Brooklyn": "Brooklyn_Crashes.csv",
         "Queens": "Queens_Crashes.csv",
         "Bronx": "Bronx_Crashes.csv",
-        "Staten Island": "Staten_Island_Crashes.csv"
+        "Staten Island": "Staten_Crashes.csv"
     }
 
     REQUIRED_COLUMNS = [
