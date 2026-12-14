@@ -1,0 +1,2 @@
+"""
+This file should contain functions that visualize the collision data in various ways, such as plotting the number of collisions over time, mapping collision locations, and highlighting high-risk intersections."""
