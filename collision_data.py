@@ -1,3 +1,11 @@
+"""
+collision_data.py
+Author: Group 20 (Kayla Holmes, Robert Galletta, Jerson Yang)
+Course: CPE 551 - Engineering Programming: Python
+Purpose: Define CollisionData and CollisionDataLoader to ingest and clean
+         NYC motor vehicle collision CSV files.
+"""
+
 import pandas as pd
 from pathlib import Path
 
@@ -98,12 +106,12 @@ class CollisionDataLoader:
     Uses Pandas to clean, organize, and combine collision records
     """
 
-BOROUGH_FILES = {
-        "Manhattan": "Manhattan_Crashes.csv",
-        "Brooklyn": "Brooklyn_Crashes.csv",
-        "Queens": "Queens_Crashes.csv",
-        "Bronx": "Bronx_Crashes.csv",
-        "Staten Island": "Staten_Crashes.csv"
+    BOROUGH_FILES = {
+    "Manhattan": "Manhattan_Crashes.csv",
+    "Brooklyn": "Brooklyn_Crashes.csv",
+    "Queens": "Queens_Crashes.csv",
+    "Bronx": "Bronx_Crashes.csv",
+    "Staten Island": "Staten_Crashes.csv"
     }
 
     REQUIRED_COLUMNS = [
@@ -347,7 +355,7 @@ BOROUGH_FILES = {
                 crash_time=row["CRASH TIME"],
                 on_street=row["ON STREET NAME"],
                 cross_street=row["CROSS STREET NAME"],
-                off_street=row.get["OFF STREET NAME"],
+                off_street=row.get("OFF STREET NAME"),
                 injured=row["NUMBER OF PERSONS INJURED"],
                 killed=row["NUMBER OF PERSONS KILLED"],
                 latitude=row.get("LATITUDE"),
