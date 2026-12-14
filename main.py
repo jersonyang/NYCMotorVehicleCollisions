@@ -29,7 +29,7 @@ def main():
     print(f"Total collision records: {len(collision_df)}")
 
     print("\nRecords per borough:")
-    print(collision_df["borough"].value_counts())
+    print(collision_df["BOROUGH"].value_counts())
 
     # Step 2: Create CollisionData objects.
     collision_objects = loader.get_collision_objects()
