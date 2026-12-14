@@ -99,11 +99,11 @@ class CollisionDataLoader:
     """
 
     BOROUGH_FILES = {
-        "Manhattan": "Manhattan_Crash_Data_20261117.csv",
-        "Brooklyn": "Brooklyn_Crash_Data_20261117.csv",
-        "Queens": "Queens_Crashes_20261117.csv",
-        "Bronx": "Bronx_Crashes_20261117.csv",
-        "Staten Island": "Staten_crashes.csv"
+        "Manhattan": "Manhattan_Crashes.csv",
+        "Brooklyn": "Brooklyn_Crashes.csv",
+        "Queens": "Queens_Crashes.csv",
+        "Bronx": "Bronx_Crashes.csv",
+        "Staten Island": "Staten_Crashes.csv"
     }
 
     REQUIRED_COLUMNS = [
