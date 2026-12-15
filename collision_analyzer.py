@@ -8,6 +8,7 @@ Purpose: Analyze NYC motor vehicle collision objects to identify peak crash hour
 from collections import Counter
 import pandas as pd
 
+
 def is_high_risk(intersection_data, collision_threshold=20, fatality_threshold=2):
     """
     Parameters:
@@ -24,6 +25,7 @@ def is_high_risk(intersection_data, collision_threshold=20, fatality_threshold=2
     collisions = intersection_data.get("collisions", 0)
     fatalities = intersection_data.get("fatalities", 0)
     return collisions >= collision_threshold or fatalities >= fatality_threshold
+
 
 def identify_peak_collision_times(collisions, top_n=5):
     """
@@ -43,6 +45,7 @@ def identify_peak_collision_times(collisions, top_n=5):
         if isinstance(c.crash_time, str) and ":" in c.crash_time
     )
     return hours.most_common(top_n)
+
 
 class CollisionAnalyzer:
     """
@@ -104,10 +107,10 @@ class CollisionAnalyzer:
             for c in self.collisions
         ]
 
-        df= pd.DataFrame(
+        df = pd.DataFrame(
             records,
             columns=["borough", "collisions", "injuries", "fatalities"]
-            )
+        )
 
         return df.groupby("borough").sum()
 
@@ -127,40 +130,48 @@ class CollisionAnalyzer:
                 lambda c: c.borough == borough,
                 self.collisions
             )
-        )    
-    
+        )
+
     def get_high_risk_intersections(self, collision_threshold=20, fatality_threshold=2):
         """
         Parameters:
-
-        collision_threshold (int): Minimum crash count to classify an intersection as high risk.
-        fatality_threshold (int): Minimum fatality count to classify an intersection as high risk.
+        collision_threshold (int): Minimum crash count to classify a location as high risk.
+        fatality_threshold (int): Minimum fatality count to classify a location as high risk.
 
         Functionality:
-
-        Group collisions by street intersection and filter to high-risk locations.
+        Group collisions by normalized intersection or street corridor and filter to high-risk locations.
 
         Output:
-
-        pd.DataFrame: Sorted DataFrame of high-risk intersections and casualty counts.
+        pd.DataFrame: Sorted DataFrame of high-risk locations and casualty counts.
         """
         intersection_stats = {}
 
         for c in self.collisions:
-            if pd.notna(c.on_street) and pd.notna(c.cross_street):
-                key = (str(c.on_street), str(c.cross_street), str(c.borough))
-                if key not in intersection_stats:
-                    intersection_stats[key] = {
-                        "on_street": key[0],
-                        "cross_street": key[1],
-                        "borough": key[2],
-                        "collisions": 0,
-                        "injuries": 0,
-                        "fatalities": 0
-                    }
-                intersection_stats[key]["collisions"] += 1
-                intersection_stats[key]["injuries"] += c.injured
-                intersection_stats[key]["fatalities"] += c.killed
+            s1 = str(c.on_street).strip().upper() if pd.notna(c.on_street) else ""
+            s2 = str(c.cross_street).strip().upper() if pd.notna(c.cross_street) else ""
+
+            if s1 and s2:
+                street_a, street_b = sorted([s1, s2])
+            elif s1:
+                street_a, street_b = s1, "CORRIDOR / MID-BLOCK"
+            elif s2:
+                street_a, street_b = s2, "CROSS-STREET SEGMENT"
+            else:
+                continue
+
+            key = (street_a, street_b, str(c.borough))
+            if key not in intersection_stats:
+                intersection_stats[key] = {
+                    "on_street": street_a,
+                    "cross_street": street_b,
+                    "borough": key[2],
+                    "collisions": 0,
+                    "injuries": 0,
+                    "fatalities": 0
+                }
+            intersection_stats[key]["collisions"] += 1
+            intersection_stats[key]["injuries"] += c.injured
+            intersection_stats[key]["fatalities"] += c.killed
 
         high_risk_rows = [
             stats
@@ -182,15 +193,12 @@ class CollisionAnalyzer:
     def get_fatal_and_frequent_intersections(self, min_collisions=15):
         """
         Parameters:
-
-        min_collisions (int): Minimum crash count required for the frequent intersection set.
+        min_collisions (int): Minimum crash count required for the frequent location set.
 
         Functionality:
-
-        Compute the set intersection of high-frequency street pairs and fatal street pairs.
+        Compute the set intersection of high-frequency street locations and fatal street locations.
 
         Output:
-
         set[tuple[str, str]]: Set of (on_street, cross_street) tuples appearing in both sets.
         """
         summary = self.get_high_risk_intersections(
@@ -211,7 +219,7 @@ class CollisionAnalyzer:
         }
 
         return frequent_set & fatal_set
-    
+
     def get_collision_hotspots(self, precision=3, top_n=10):
         """
         Parameters:
@@ -255,6 +263,7 @@ class CollisionAnalyzer:
             by=["collisions", "fatalities"],
             ascending=[False, False]
         ).head(top_n).reset_index(drop=True)
+
 
 if __name__ == "__main__":
     sample = {"collisions": 25, "fatalities": 1}
