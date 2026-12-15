@@ -1,13 +1,25 @@
+"""
+Module: collision_data.py
+Authors: Group 20 (Kayla Holmes, Robert Galletta, Jerson Yang)
+Course: CPE 551 - Engineering Programming: Python
+
+Functionality:
+Define CollisionData and CollisionDataLoader to clean and structure NYC collision CSVs.
+"""
+
 import pandas as pd
 from pathlib import Path
 
-
 class CollisionData:
     """
-    This class represents an individual NYC motor vehicle collision record
+    Parameters:
+    collision_id, borough, crash_date, crash_time, on_street, cross_street, off_street, injured, killed, and optional GPS/casualty/factor fields.
 
-    Stores collision details, location, injuries, fatalities,
-    contributing factors, and vehicle information
+    Functionality:
+    Store details for a single NYC motor vehicle collision record.
+
+    Output:
+    CollisionData: Initialized collision object.
     """
 
     def __init__(
@@ -34,7 +46,16 @@ class CollisionData:
         contributing_factors=None,
         vehicle_types=None
     ):
+        """
+        Parameters:
+        Core crash identifiers, date/time, street names, injury/fatality counts, and optional location, breakdown, factor, and vehicle lists.
 
+        Functionality:
+        Assign all crash attributes to the CollisionData instance.
+
+        Output:
+        None.
+        """
         self.collision_id = collision_id
         self.borough = borough
         self.crash_date = crash_date
@@ -66,25 +87,48 @@ class CollisionData:
 
     def __str__(self):
         """
+        Parameters:
+        None
+
+        Functionality:
         Return a readable summary of the collision
+
+        Output:
+        str: Formatted collision summary.        
         """
+        date_str = (
+            self.crash_date.strftime("%Y-%m-%d")
+            if hasattr(self.crash_date, "strftime")
+            else str(self.crash_date)[:10]
+        )
+
+        cross = (
+            "CORRIDOR / MID-BLOCK"
+            if pd.isna(self.cross_street) or str(self.cross_street).strip() in ("", "<NA>", "None")
+            else self.cross_street
+        )
 
         return (
             f"Collision ID: {self.collision_id} | "
             f"Borough: {self.borough} | "
-            f"Date: {self.crash_date} | "
+            f"Date: {date_str} | "
             f"Time: {self.crash_time} | "
-            f"Intersection: {self.on_street} & "
-            f"{self.cross_street} | "
+            f"Intersection: {self.on_street} & {cross} | "
             f"Injured: {self.injured} | "
             f"Killed: {self.killed}"
         )
 
     def __eq__(self, other):
         """
-        Compare collision objects using their unique IDs
-        """
+        Parameters:
+        other (object): Object to compare against.
 
+        Functionality:
+        Compare collision objects using their unique collision_id.
+
+        Output:
+        bool | NotImplemented: True if IDs match, False otherwise.
+        """
         if not isinstance(other, CollisionData):
             return NotImplemented
 
@@ -93,9 +137,14 @@ class CollisionData:
 
 class CollisionDataLoader:
     """
-    Loads and preprocesses NYC collision data from five borough CSVs
+    Parameters:
+    data_directory (str | Path): Folder containing the five borough CSV files.
 
-    Uses Pandas to clean, organize, and combine collision records
+    Functionality:
+    Load, clean, and combine NYC collision CSVs into a DataFrame or CollisionData list.
+
+    Output:
+    CollisionDataLoader: Initialized data loader instance.
     """
 
     BOROUGH_FILES = {
@@ -132,19 +181,30 @@ class CollisionDataLoader:
     ]
 
     def __init__(self, data_directory="data"):
+        """
+        Parameters:
+        data_directory (str | Path): Path to the directory with borough CSVs.
+
+        Functionality:
+        Set the data directory path and initialize an empty DataFrame.
+
+        Output:
+        None.
+        """
         self.data_directory = Path(data_directory)
         self.data = pd.DataFrame()
 
     def load_csv(self, file_path, borough):
         """
-        Load and clean one borough's CSV file
+        Parameters:
+        file_path (Path | str): Path to the borough CSV file.
+        borough (str): Borough name used to fill missing borough entries.
 
-        Args:
-            file_path: Location of the CSV file
-            borough: Borough associated with the file
+        Functionality:
+        Load and clean a single borough CSV file with error handling.
 
-        Returns:
-            Cleaned Pandas DataFrame
+        Output:
+        pd.DataFrame: Cleaned DataFrame, or empty DataFrame on error.
         """
 
         try:
@@ -262,10 +322,14 @@ class CollisionDataLoader:
 
     def load_all_boroughs(self):
         """
-        Load all five borough CSV files and combine them
+        Parameters:
+        None.
 
-        Returns:
-            Combined Pandas DataFrame
+        Functionality:
+        Load all five borough CSV files, merge them, and drop duplicate IDs.
+
+        Output:
+        pd.DataFrame: Combined citywide collision DataFrame.
         """
 
         borough_data = []
@@ -299,10 +363,14 @@ class CollisionDataLoader:
 
     def get_collision_objects(self):
         """
-        Convert DataFrame records into CollisionData objects
+        Parameters:
+        None.
 
-        Returns:
-            List of CollisionData objects
+        Functionality:
+        Convert cleaned DataFrame rows into CollisionData objects.
+
+        Output:
+        list[CollisionData]: List of CollisionData instances.
         """
 
         if self.data.empty:
