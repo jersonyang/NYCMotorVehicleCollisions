@@ -64,13 +64,17 @@ NYCMotorVehicleCollisions/
 
 <!-- Main contributions of each group member -->
 **Main Contributions**  
-* Kayla Holmes: 
-* Robert Galletta: 
+* Kayla Holmes:
+  * **Dataset Organization (`data/`):** Uploaded initial NYC collision datasets and structured the `data/` folder layout.
+  * **Data Ingestion Pipeline (`collision_data.py`, `data-processing`):** Built the foundational data ingestion module (`CollisionData`) and merged the initial `data-processing` pull request into `main`.
+* Robert Galletta:
+  * **Collision Analytics Module (`collision_analyzer.py`, `data-analysis`):** Built the core `CollisionAnalyzer` methods for risk classification, high-risk intersection identification, borough filtering, and invalid coordinate exclusion.
+  * **Visualization & Script Fixes (`collision_visualization.py`, `main.py`):** Developed visualization methods with high-risk location labeling and fixed `CollisionData` filename references and borough count output formatting in `main.py`.
 * Jerson Yang:
-  * **Data Loader Debugging & Standardization (`collision_data.py`, `main.py`):** Fixed dictionary access formatting, borough column case sensitivity, and CSV dataset filename references across the `data-processing` and `main` branches.
-  * **Analysis Integration & Jupyter Notebook (`main.ipynb`, `collision_analyzer.py`):** Integrated `CollisionAnalyzer` from `data-analysis` into the main workflow and built `main.ipynb` to run borough comparisons, peak hour distributions, high-risk corridor rankings, spatial hotspot clustering, and summary visualizations.
-  * **Unit Testing (`test_collisions.py`):** Wrote `pytest` unit tests validating collision risk classification and peak collision hour logic.
-  * **Dependency & Repository Management (`requirements.txt`, `main`):** Updated project dependencies in `requirements.txt`, synced finalized modules onto `main`, and documented the project structure.
+  * **Repository Setup & Dataset Standardization (`data/`, `README.md`):** Initialized the repository, structured project documentation, and standardized filenames and directory organization across all five borough CSV datasets.
+  * **Data Loader Debugging (`collision_data.py`):** Resolved dictionary `.get()` lookups for `off_street` fields, fixed borough column case sensitivity, and aligned CSV file path references on `data-processing` and `main`.
+  * **Analysis Integration & Jupyter Notebook (`collision_analyzer.py`, `main.ipynb`):** Implemented additional collision analysis functions and built the end-to-end executed notebook with summary tables, visualizations, and analytical takeaways.
+  * **Unit Testing & Release Sync (`test_collisions.py`, `requirements.txt`, `main`):** Wrote `pytest` unit tests covering risk classification and peak collision hours, updated package dependencies, and synced finalized modules onto `main`.
 
 <!-- Project Video - YouTube Unlisted Link -->
 **Project Video**
