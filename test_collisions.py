@@ -8,7 +8,8 @@ Provide Pytest unit tests validating risk classification, peak hour
 ranking, and CollisionData object equality.
 """
 
-from collision_data import CollisionData
+import pytest
+from collision_data import CollisionData, CollisionDataLoader
 from collision_analyzer import is_high_risk, identify_peak_collision_times
 
 
@@ -75,3 +76,35 @@ def test_collision_data_equality():
 
     assert c1 == c2
     assert c1 != c3
+
+
+def test_get_collision_objects_unloaded():
+    """
+    Parameters:
+    None.
+
+    Functionality:
+    Verify get_collision_objects() raises ValueError when called before loading data.
+
+    Output:
+    None. Asserts ValueError is raised.
+    """
+    loader = CollisionDataLoader("data")
+    with pytest.raises(ValueError):
+        loader.get_collision_objects()
+
+
+def test_load_all_boroughs_missing_dir():
+    """
+    Parameters:
+    None.
+
+    Functionality:
+    Verify load_all_boroughs() raises ValueError when no valid CSV files are found.
+
+    Output:
+    None. Asserts ValueError is raised.
+    """
+    loader = CollisionDataLoader("nonexistent_folder")
+    with pytest.raises(ValueError):
+        loader.load_all_boroughs()
