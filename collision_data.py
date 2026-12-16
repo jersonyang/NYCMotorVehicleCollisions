@@ -1,11 +1,9 @@
 """
-File: collision_data.py
-
-Provides two classes:
-    - CollisionData: a lightweight object representing a single collision record.
-    - CollisionDataLoader: reads, cleans, and combines the five per-borough
-      collision CSV files into one Pandas DataFrame, and can convert that
-      DataFrame into a list of CollisionData objects.
+collision_data.py
+Author: Group 20 (Kayla Holmes, Robert Galletta, Jerson Yang)
+Course: CPE 551 - Engineering Programming: Python
+Purpose: Define CollisionData and CollisionDataLoader to ingest and clean
+         NYC motor vehicle collision CSV files.
 """
 
 import pandas as pd
@@ -177,11 +175,11 @@ class CollisionDataLoader:
 
     # Maps each borough name to its CSV file name inside data_directory
     BOROUGH_FILES = {
-        "Manhattan": "Manhattan_Crash_Data_20261117.csv",
-        "Brooklyn": "Brooklyn_Crash_Data_20261117.csv",
-        "Queens": "Queens_Crashes_20261117.csv",
-        "Bronx": "Bronx_Crashes_20261117.csv",
-        "Staten Island": "Staten_crashes.csv"
+    "Manhattan": "Manhattan_Crashes.csv",
+    "Brooklyn": "Brooklyn_Crashes.csv",
+    "Queens": "Queens_Crashes.csv",
+    "Bronx": "Bronx_Crashes.csv",
+    "Staten Island": "Staten_Crashes.csv"
     }
 
     # Columns a CSV must contain; files missing any of these are skipped
@@ -506,7 +504,7 @@ class CollisionDataLoader:
                 crash_time=row["CRASH TIME"],
                 on_street=row["ON STREET NAME"],
                 cross_street=row["CROSS STREET NAME"],
-                off_street=row["OFF STREET NAME"],
+                off_street=row.get("OFF STREET NAME"),
                 injured=row["NUMBER OF PERSONS INJURED"],
                 killed=row["NUMBER OF PERSONS KILLED"],
                 latitude=row.get("LATITUDE"),
