@@ -9,6 +9,12 @@ An object-oriented Python data analysis pipeline built for **CPE 551** that inge
 The following link is where we sourced our code. First, we queried it per borough and within the timeline of January 1, 2025 to Nov 14th (date we started).
 [NYC Collision Data Reports](https://data.cityofnewyork.us/Public-Safety/Motor-Vehicle-Collisions-Crashes/h9gi-nx95/about_data)
 
+**Kernel Info**
+The kernel information is pasted out in the first cell in the main.ipynb file. Output is slightly different per device.
+Ex, Jerson Yang's output:
+Python Version: 3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]
+Kernel Executable Path: c:\Users\Jerson Yang\AppData\Local\Python\pythoncore-3.14-64\python.exe 
+
 <!-- Project file/module structure -->
 **Project File Structure**  
 ```text
