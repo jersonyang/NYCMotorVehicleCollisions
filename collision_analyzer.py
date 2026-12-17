@@ -199,7 +199,7 @@ class CollisionAnalyzer:
         Compute the set intersection of high-frequency street locations and fatal street locations.
 
         Output:
-        set[tuple[str, str]]: Set of (on_street, cross_street) tuples appearing in both sets.
+        set[tuple[str, str, str]]: Set of (on_street, cross_street, borough) tuples appearing in both sets.
         """
         summary = self.get_high_risk_intersections(
             collision_threshold=1,
@@ -207,13 +207,13 @@ class CollisionAnalyzer:
         )
 
         frequent_set = {
-            (row["on_street"], row["cross_street"])
+            (row["on_street"], row["cross_street"], row["borough"])
             for _, row in summary.iterrows()
             if row["collisions"] >= min_collisions
         }
 
         fatal_set = {
-            (row["on_street"], row["cross_street"])
+            (row["on_street"], row["cross_street"], row["borough"])
             for _, row in summary.iterrows()
             if row["fatalities"] >= 1
         }
