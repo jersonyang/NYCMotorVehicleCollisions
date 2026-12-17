@@ -65,11 +65,20 @@ For this, we used Visual Studio Code
   
 <!-- How the project requirements (both Parts 1 and 2) and grading rubrics (on page 3) are met -->
 **Meeting Project & Grading Requirements**  
-* **Object-Oriented Design:** Separates data ingestion and cleaning (`CollisionDataLoader` in `collision_data.py`) from statistical and spatial aggregation (`CollisionAnalyzer` in `collision_analyzer.py`).
-* **Data Processing & Exception Handling:** Standardizes borough names, street/cross-street fields, timestamps, and coordinates across 149,575 CSV records with `try/except` validation (`ValueError`, `OSError`).
-* **Data Visualization & Reporting:** Delivers an end-to-end executed Jupyter Notebook (`main.ipynb`) featuring summary tables, charts, and written analytical takeaways.
-* **Automated Unit Testing:** Validates core risk classification and peak collision hour functions using `pytest` (`test_collisions.py`).
-* **Version Control:** Developed iteratively across dedicated feature branches (`data-processing` and `data-analysis`) with descriptive commit history on `main`.
+* **Classes and class relationships:** `CollisionData`, `CollisionDataLoader`, and `CollisionAnalyzer`. Their relationships are demonstrated by `CollisionAnalyzer` storing multiple `CollisionData` objects.
+* **At Least two functions:** `is_high_risk()` and `identify_peak_collision_times()` in `collision_analyzer.py`
+* **Advanced Libraries** Used Pandas for data ingestion, cleanin, and aggregation. Matplotlib used for visualization in `main.ipynb`
+* **Exception Handling and Pytest:** Exception handling for any missing files, parsing errors, or unloaded data. There are five tests in `test_collisions.py`
+* **Data I/O:** Reads five borough CSV datasets by using `pandas.read_csv()` and then displaying analytical results.
+* **Control Flow:** Uses multiple `for` loops and `if` statements for data validation, aggregation, and risk classification.
+* **Mutable and immutable data types:** There are lists and dictionaries that store collision records and statistics. Strings, numbers, and tuples are used to represent collision attributes and their geograpic locations.
+* **Operator Overloading:** `CollisionData.__str__()` provides readable collision summaries. `CollisionData.__eq__()` compares the colllision IDs.
+* **Documentation:** Uses module headers, class and function docstrings, in-line comments, and markdown cells.
+* **Use of __name__:** The `if __name__ == "__main__":` construct prevents any standalone execution code from running when the modules are imported.
+* **Core data type comprehension:** List comprehensions in `compare_boroughs()` and set comprehensions in `get_fatal_and_frequent_intersections()`
+* **Built-in library or module:**  `collections.Counter` calculates hourly collision frequencies, and `pathlib.Path` manages the dataset paths.
+* **Special Function:** `filter()` and `lambda ` are used in `filter_by_borough()` to select collisions within a specified borough
+* **Set Operations:** `get_fatal_and_frequent_intersections()` uses set intersection (`&`) to identify locations meeting both the frequency and fatality criteria.
 
 <!-- Group member names, emails, and Stevens IDs -->
 **Contact**  
