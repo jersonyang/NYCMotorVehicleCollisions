@@ -46,14 +46,19 @@ NYCMotorVehicleCollisions/
    ```bash
    pip install -r requirements.txt
    ```
+3. Open File In Code Editor
+For this, we used Visual Studio Code
 
 ### Running the Analysis & Tests
-* **Run the Jupyter Notebook (recommended):** Open `main.ipynb` and run all cells to view formatted tables, visualizations, and written findings.
+* **Run the Jupyter Notebook (recommended):** Open `main.ipynb` and run all cells via the Run All button, or one by one to view formatted tables, visualizations, and written findings. You can also do this in the dedicated terminal using the following scripts:
 * **Run via CLI script:**
   ```bash
   python main.py
   ```
-* **Run unit tests:**
+
+* **Run the unit tests in Editor:** Open the `test_collisions.py` and select the run dropdown menu to Run as Python File. Outputs are sent to a pycache folder unique to your device.
+
+* **Run unit tests via script (Recommended):**
   ```bash
   pytest
   ```
