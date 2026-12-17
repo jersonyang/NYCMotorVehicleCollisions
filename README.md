@@ -62,9 +62,14 @@ For this, we used Visual Studio Code
   ```bash
   pytest
   ```
+  If pytest doesn't work, run this:
+  ```bash
+  python -m pytest
+  ```
   
 <!-- How the project requirements (both Parts 1 and 2) and grading rubrics (on page 3) are met -->
 **Meeting Project & Grading Requirements**  
+PART 1
 * **Classes and class relationships:** `CollisionData`, `CollisionDataLoader`, and `CollisionAnalyzer`. Their relationships are demonstrated by `CollisionAnalyzer` storing multiple `CollisionData` objects.
 * **At Least two functions:** `is_high_risk()` and `identify_peak_collision_times()` in `collision_analyzer.py`
 * **Advanced Libraries** Used Pandas for data ingestion, cleanin, and aggregation. Matplotlib used for visualization in `main.ipynb`
@@ -75,6 +80,8 @@ For this, we used Visual Studio Code
 * **Operator Overloading:** `CollisionData.__str__()` provides readable collision summaries. `CollisionData.__eq__()` compares the colllision IDs.
 * **Documentation:** Uses module headers, class and function docstrings, in-line comments, and markdown cells.
 * **Use of __name__:** The `if __name__ == "__main__":` construct prevents any standalone execution code from running when the modules are imported.
+
+PART 2
 * **Core data type comprehension:** List comprehensions in `compare_boroughs()` and set comprehensions in `get_fatal_and_frequent_intersections()`
 * **Built-in library or module:**  `collections.Counter` calculates hourly collision frequencies, and `pathlib.Path` manages the dataset paths.
 * **Special Function:** `filter()` and `lambda ` are used in `filter_by_borough()` to select collisions within a specified borough
@@ -101,5 +108,5 @@ For this, we used Visual Studio Code
   * **Unit Testing & Release Sync (`test_collisions.py`, `requirements.txt`, `main`):** Wrote `pytest` unit tests covering risk classification and peak collision hours, updated package dependencies, and synced finalized modules onto `main`.
 
 <!-- Project Video - YouTube Unlisted Link -->
-**Project Video**
+[**Project Video**](https://youtu.be/Gi6fLwlF6Vo)
 
