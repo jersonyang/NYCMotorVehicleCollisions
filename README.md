@@ -5,6 +5,10 @@
 **Project Description**  
 An object-oriented Python data analysis pipeline built for **CPE 551** that ingests, cleans, and analyzes **149,575 NYC Open Data Motor Vehicle Collision records** across all five boroughs (Brooklyn, Queens, Manhattan, Bronx, and Staten Island). The project evaluates borough-level collision volume and casualty severity (injuries and fatalities), identifies peak collision hours across the 24-hour cycle, ranks high-risk roadways and corridors, and clusters spatial crash hotspots using rounded GPS coordinates.
 
+**Source Data**
+The following link is where we sourced our code. First, we queried it per borough and within the timeline of January 1, 2025 to Nov 14th (date we started).
+[NYC Collision Data Reports](https://data.cityofnewyork.us/Public-Safety/Motor-Vehicle-Collisions-Crashes/h9gi-nx95/about_data)
+
 <!-- Project file/module structure -->
 **Project File Structure**  
 ```text
